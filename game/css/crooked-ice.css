@@ -1,0 +1,119 @@
+/* CROOKED ICE — Warm Editorial club print: cream paper, big serif,
+   terracotta and deep teal, thin rules, no generic game HUD. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #ece0c6;
+  color: #2c2418;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+#masthead {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 24px; padding: 10px 22px 8px;
+  border-bottom: 3px double #8f3517;
+  background: #f3ead6;
+}
+#masthead h1 {
+  margin: 0; font-size: 44px; letter-spacing: 3px; line-height: 1;
+  color: #5d2410; font-weight: 700;
+}
+.tagline { margin: 4px 0 0; font-size: 16.5px; font-style: italic; color: #4a3a26; }
+.tagline strong { color: #b03a1e; }
+.mast-right { text-align: right; padding-bottom: 4px; }
+.scale-line { font-size: 16px; font-weight: 700; color: #14655e; letter-spacing: 0.4px; }
+.club-line { font-size: 13.5px; font-style: italic; color: #7a6547; margin-top: 3px; }
+
+#layout { display: flex; gap: 14px; padding: 12px 16px; align-items: flex-start; }
+#sheet-wrap { flex: 0 0 auto; }
+#sheet {
+  display: block; width: 856px; height: 590px; max-width: 100%;
+  border: 2px solid #6d4525; border-radius: 6px;
+  box-shadow: 0 6px 22px rgba(60, 40, 15, 0.35);
+  background: #f3ead6; cursor: crosshair; touch-action: none;
+}
+#controls-bar {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 7px; font-size: 14.5px; color: #4a3a26;
+}
+#controls-bar b { color: #8f3517; }
+
+#panel { flex: 1 1 348px; min-width: 340px; display: flex; flex-direction: column; gap: 9px; }
+#scoreboard, #turn-box, #match-box {
+  background: #f7f0dc; border: 1.5px solid #b39b6d; border-radius: 6px;
+  padding: 10px 13px; box-shadow: 0 2px 8px rgba(60, 40, 15, 0.18);
+}
+.sb-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid #8f3517; padding-bottom: 5px;
+}
+#end-label { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #5d2410; }
+#hammer-label {
+  font-size: 17px; font-weight: 700; color: #f3ead6; background: #14655e;
+  padding: 2px 10px; border-radius: 3px; letter-spacing: 0.6px;
+}
+#score-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 15px; }
+#score-table th, #score-table td {
+  border: 1px solid #cdbb92; padding: 2.5px 0; text-align: center; min-width: 24px;
+}
+#score-table th { background: #e9dcbc; font-size: 13.5px; color: #5d4a2c; }
+#score-table td.team-name { text-align: left; padding-left: 7px; font-weight: 700; white-space: nowrap; font-size: 14.5px; }
+#score-table td.total { font-weight: 700; font-size: 19px; background: #efe3c4; }
+#score-table .dot-you { color: #c2512f; }
+#score-table .dot-rival { color: #14655e; }
+.sb-foot {
+  display: flex; justify-content: space-between; margin-top: 6px;
+  font-size: 15px; font-style: italic; color: #4a3a26;
+}
+#counting-label { font-weight: 700; font-style: normal; color: #8f3517; }
+
+#turn-label { font-size: 20px; font-weight: 700; color: #5d2410; margin-bottom: 7px; }
+#call-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.call-btn, .mode-btn {
+  font-family: Georgia, serif; font-size: 15.5px; font-weight: 700;
+  padding: 5px 11px; border: 1.5px solid #8f3517; border-radius: 4px;
+  background: #f3ead6; color: #5d2410; cursor: pointer;
+}
+.call-btn:hover, .mode-btn:hover { background: #efe0bd; }
+.call-btn.active { background: #c2512f; color: #fdf6e3; }
+.mode-btn.active { background: #14655e; border-color: #0b3f3a; color: #fdf6e3; }
+#call-blurb { font-style: italic; }
+.meters { margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+.meters label { font-size: 13.5px; font-weight: 700; letter-spacing: 1px; color: #5d4a2c; }
+.meters label span:first-child { color: #b03a1e; }
+.meter {
+  display: block; height: 11px; margin-top: 2px;
+  background: #e3d3ac; border: 1px solid #b39b6d; border-radius: 3px; overflow: hidden;
+}
+.meter > span { display: block; height: 100%; width: 42%; background: #c2512f; }
+.meter.curl > span { background: #14655e; }
+.meter.brush > span { background: #a97b12; width: 100%; }
+#deliver-btn {
+  width: 100%; margin-top: 10px; padding: 10px;
+  font-family: Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: 1.5px;
+  background: #8f3517; color: #fdf6e3; border: 2px solid #5d2410; border-radius: 5px;
+  cursor: pointer;
+}
+#deliver-btn:hover { background: #a8431f; }
+#deliver-btn:disabled { background: #b39b6d; border-color: #8a744a; cursor: wait; }
+
+#mode-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#skip-card, #rink-card { font-size: 15.5px; line-height: 1.45; }
+#skip-card b, #rink-card b { color: #14655e; }
+#skip-card .motto, #rink-card .note { font-style: italic; color: #7a6547; }
+#ladder-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: 14.5px; }
+#ladder-list li { display: flex; justify-content: space-between; padding: 1.5px 4px; }
+#ladder-list li:nth-child(odd) { background: rgba(179, 155, 109, 0.16); }
+#ladder-list li.current { background: #efe0bd; font-weight: 700; }
+
+#log {
+  font-size: 15.5px; line-height: 1.5; font-style: italic; color: #4a3a26;
+  min-height: 56px; padding: 2px 4px;
+}
+#log .head { font-style: normal; font-weight: 700; color: #8f3517; }
+
+@media (max-width: 1240px) {
+  #layout { flex-direction: column; }
+  #sheet { width: 100%; height: auto; }
+  #panel { width: 100%; }
+}
