@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROOKED ICE — the sheet bends 40°, only curl finds the house</title>
+<link rel="stylesheet" href="css/crooked-ice.css">
+</head>
+<body>
+<header id="masthead">
+  <div class="mast-left">
+    <h1>CROOKED&nbsp;ICE</h1>
+    <p class="tagline">The sheet bends <strong id="bend-angle">40°</strong> at the hog line —
+      a straight stone banks off the boards, only curl finds the house.</p>
+  </div>
+  <div class="mast-right">
+    <div class="scale-line">12 bent rinks · 16 rival skips · 8 ends · 6 shot calls · 24 bank marks</div>
+    <div class="club-line">Crookholm Curling Club — est. the winter the river froze crooked</div>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="sheet-wrap">
+    <canvas id="sheet" width="900" height="620" aria-label="Crooked curling sheet seen from above"></canvas>
+    <div id="controls-bar">
+      <span><b>Mouse</b> aim · <b>wheel</b> weight · <b>click</b> deliver · <b>hold</b> sweep</span>
+      <span><b>←→</b> aim · <b>W/S</b> weight · <b>Q/E</b> turn · <b>Enter</b> deliver · <b>Space</b> sweep</span>
+    </div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <aside id="panel">
+    <div id="scoreboard">
+      <div class="sb-head">
+        <span id="end-label">END 1 of 8</span>
+        <span id="hammer-label">HAMMER: RIVAL</span>
+      </div>
+      <table id="score-table" aria-label="Score by end"></table>
+      <div class="sb-foot">
+        <span id="stones-label">Stones: you 8 · rival 8</span>
+        <span id="counting-label">House empty</span>
+      </div>
+    </div>
+
+    <div id="turn-box">
+      <div id="turn-label">Your stone — call the shot</div>
+      <div id="call-row" role="group" aria-label="Shot calls"></div>
+      <div class="meters">
+        <label>WEIGHT <span id="weight-val">42</span>
+          <span class="meter"><span id="weight-fill"></span></span></label>
+        <label>TURN <span id="curl-val">in-turn ↩</span>
+          <span class="meter curl"><span id="curl-fill"></span></span></label>
+        <label>BRUSH <span id="brush-val">ready</span>
+          <span class="meter brush"><span id="brush-fill"></span></span></label>
+      </div>
+      <button id="deliver-btn" type="button">DELIVER THE STONE</button>
+    </div>
+
+    <div id="match-box">
+      <div id="mode-row" role="group" aria-label="Modes"></div>
+      <div id="skip-card"></div>
+      <div id="rink-card"></div>
+    </div>
+
+  </aside>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
