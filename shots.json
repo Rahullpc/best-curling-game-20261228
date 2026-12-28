@@ -1,0 +1,18 @@
+[
+ {
+  "name": "01-cover-bank.jpg",
+  "query": "?shot=cover&seed=20261228"
+ },
+ {
+  "name": "02-sweep.jpg",
+  "query": "?shot=sweep&seed=20261228"
+ },
+ {
+  "name": "03-ladder.jpg",
+  "query": "?shot=ladder&seed=20261228"
+ },
+ {
+  "name": "04-bank-marks.jpg",
+  "query": "?shot=marks&seed=20261228"
+ }
+]
