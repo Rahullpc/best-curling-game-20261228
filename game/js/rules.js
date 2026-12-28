@@ -133,7 +133,7 @@ export function calledShotMade(sheet, callId, delivered, before, stones) {
 
 // How good is a rested sheet for `team`? Counting stones dominate,
 // then closeness, then guards standing in front of the house.
-export function evaluateSheet(sheet, stones, team) {
+export function valueOfSheet(sheet, stones, team) {
   const score = scoreHouse(sheet, stones);
   let value = 0;
   if (score.team === team) value += 100 + score.points * 46;
@@ -180,7 +180,7 @@ export function planSkipShot(sheet, stones, team, skip, rng, aggression) {
       for (const weight of weights) {
         const sim = simulateDelivery(sheet, stones, { team, aimDeg, weight, curl });
         lines++;
-        const value = evaluateSheet(sheet, sim.stones, team) +
+        const value = valueOfSheet(sheet, sim.stones, team) +
           callBonus(sheet, callId, sim, before, team);
         if (!best || value > best.value) {
           best = { value, aimDeg, weight, curl };
@@ -195,7 +195,7 @@ export function planSkipShot(sheet, stones, team, skip, rng, aggression) {
       const sim = simulateDelivery(sheet, stones,
         { team, aimDeg, weight, curl: best.curl });
       lines++;
-      const value = evaluateSheet(sheet, sim.stones, team) +
+      const value = valueOfSheet(sheet, sim.stones, team) +
         callBonus(sheet, callId, sim, before, team);
       if (value > best.value) best = { value, aimDeg, weight, curl: best.curl };
     }
